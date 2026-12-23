@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja Nandaiahgari — Online Drawing &amp; Painting Tutor • Artist &amp; Illustrator</title>
+  <meta name="description" content="Portfolio of Pooja Nandaiahgari, a Part-Time Online Drawing & Painting Tutor, artist, and illustrator from Korutla, Karimnagar, Telangana." />
+
+  <!-- Google Fonts: Playfair Display (Display Serif) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF6F0',
+            'parchment-deep': '#F2EBE1',
+            charcoal: '#2C2623',
+            'charcoal-muted': '#5C524C',
+            terracotta: '#C86D51',
+            'terracotta-dark': '#A8563D',
+            sage: '#6B8E78',
+            'sage-soft': '#EBF1ED',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            paper: '0 10px 30px -12px rgba(44, 38, 35, 0.08), 0 2px 8px -2px rgba(44, 38, 35, 0.04)',
+            'paper-hover': '0 20px 40px -14px rgba(44, 38, 35, 0.14), 0 4px 12px -4px rgba(44, 38, 35, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle paper grain backdrop for warmth */
+    body {
+      background-color: #FAF6F0;
+      color: #2C2623;
+      background-image:
+        radial-gradient(rgba(200, 109, 81, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(107, 142, 120, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    /* Smooth fade-in animation for gallery filtering and lightbox */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Brushstroke underline accent */
+    .brush-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .brush-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C50 2, 130 12, 198 5' stroke='%23C86D51' stroke-width='4' stroke-linecap='round' fill='none' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/20 selection:text-charcoal overflow-x-hidden">
+
+  <!-- ======================= NAVIGATION ======================= -->
+  <header class="sticky top-0 z-40 bg-parchment/90 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-full bg-terracotta text-parchment flex items-center justify-center shadow-sm group-hover:bg-terracotta-dark transition-colors">
+            <!-- Inline SVG Paintbrush Icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/>
+              <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+              <path d="M14.5 17.5 4.5 15"/>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="font-display font-semibold text-lg sm:text-xl text-charcoal tracking-tight block">Pooja Nandaiahgari</span>
+            <span class="text-[11px] uppercase tracking-widest text-charcoal-muted hidden sm:block">Art &amp; Online Tutoring</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal-muted">
+          <a href="#about" class="hover:text-terracotta transition-colors">About</a>
+          <a href="#gallery" class="hover:text-terracotta transition-colors">Artwork</a>
+          <a href="#skills" class="hover:text-terracotta transition-colors">Skills</a>
+          <a href="#tutoring" class="hover:text-terracotta transition-colors">Online Tutoring</a>
+          <a href="#education" class="hover:text-terracotta transition-colors">Education</a>
+          <a href="#contact" class="px-4 py-2 rounded-full bg-terracotta text-parchment hover:bg-terracotta-dark transition-all shadow-sm hover:shadow">
+            Book a Session
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-parchment-deep transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-charcoal/10 bg-parchment">
+      <div class="px-4 py-4 space-y-2 flex flex-col text-sm font-medium text-charcoal">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchment-deep">About</a>
+        <a href="#gallery" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchment-deep">Artwork Gallery</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchment-deep">Art &amp; Creative Skills</a>
+        <a href="#tutoring" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchment-deep">Online Tutoring</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchment-deep">Education</a>
+        <a href="#contact" class="mobile-nav-link mt-2 px-4 py-3 rounded-full bg-terracotta text-parchment text-center">Book a Session</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= HERO SECTION ======================= -->
+    <section id="home" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+      <!-- Soft organic decorative blobs -->
+      <div class="pointer-events-none absolute -top-20 -right-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-sage/15 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Text Content -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-soft border border-sage/25 text-sage text-xs sm:text-sm font-semibold mb-6">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              Online Tutoring Available • Entry-Level Tutor
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.15] tracking-tight">
+              Hi, I’m <span class="brush-underline">Pooja</span><br />
+              Nandaiahgari
+            </h1>
+
+            <p class="mt-4 text-lg sm:text-xl font-display italic text-terracotta">
+              Online Drawing &amp; Painting Tutor &bull; Artist &amp; Illustrator
+            </p>
+
+            <p class="mt-5 text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Bringing joyful cartoon art, expressive illustrations, and decorative wall murals to life — and guiding children and beginners step-by-step to discover their own creativity online.
+            </p>
+
+            <!-- Quick Badges -->
+            <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-2.5 text-xs sm:text-sm text-charcoal-muted">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-charcoal/10">
+                📍 Korutla, Karimnagar, Telangana
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-charcoal/10">
+                🗣️ Telugu, Hindi &amp; English
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-charcoal/10">
+                💻 Online Only
+              </span>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#gallery" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-terracotta text-parchment font-semibold text-sm sm:text-base shadow-paper hover:bg-terracotta-dark hover:shadow-paper-hover transition-all">
+                Explore My Artwork
+              </a>
+              <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-charcoal border border-charcoal/15 font-semibold text-sm sm:text-base hover:border-terracotta hover:text-terracotta transition-all">
+                Inquire About Classes
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Decorative Studio Card -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-terracotta/20 via-parchment-deep to-sage/20 rotate-2"></div>
+              <div class="relative bg-white rounded-3xl p-5 shadow-paper border border-charcoal/5">
+                <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-parchment-deep mb-4">
+                  <img
+                    src="images/doraemon-tom-jerry-nobita.jpg"
+                    alt="Cartoon World Wall Art by Pooja Nandaiahgari"
+                    class="w-full h-full object-cover"
+                    data-title="Cartoon World Wall Art"
+                    data-subtitle="Wall Mural • Featured Piece"
+                    onerror="applyArtFallback(this)"
+                  />
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="font-display font-semibold text-charcoal text-lg">Cartoon World Wall Art</p>
+                    <p class="text-xs text-charcoal-muted mt-0.5">Doraemon, Tom, Jerry &amp; Nobita Mural</p>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-full bg-sage-soft text-sage text-xs font-semibold">Featured</span>
+                </div>
+                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs text-charcoal-muted">
+                  <span>Friendly &amp; Patient Approach</span>
+                  <span class="font-medium text-terracotta">BVSc &amp; AH Student</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ABOUT / PROFILE ======================= -->
+    <section id="about" class="py-16 sm:py-24 bg-white/60 border-y border-charcoal/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-5">
+            <p class="text-xs uppercase tracking-widest text-terracotta font-semibold mb-2">About Me</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+              A creative mind with a patient heart for teaching
+            </h2>
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-parchment border border-charcoal/5">
+                <p class="font-display text-2xl font-bold text-terracotta">3</p>
+                <p class="text-xs text-charcoal-muted mt-1">Languages Spoken<br />(Telugu, Hindi, English)</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sage-soft border border-sage/15">
+                <p class="font-display text-2xl font-bold text-sage">Online</p>
+                <p class="text-xs text-charcoal-muted mt-1">Preferred Teaching Mode<br />for Kids &amp; Beginners</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4 text-charcoal-muted text-base sm:text-lg leading-relaxed">
+            <p>
+              I am a creative and patient undergraduate student with an interest in <strong class="text-charcoal font-semibold">drawing, colouring, cartoon illustration, and decorative artwork</strong>. Currently pursuing my 2nd year of <strong class="text-charcoal font-semibold">BVSc &amp; AH</strong> at P.V. Narasimha Rao Telangana Veterinary University in Korutla, I balance my strong academic record with a lifelong love for art.
+            </p>
+            <p>
+              I am passionate about introducing children and beginners to drawing and painting through <strong class="text-charcoal font-semibold">simple, step-by-step online activities</strong> that build creativity and confidence. My goal is to make every learner feel encouraged, relaxed, and proud of what they create.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ARTWORK GALLERY ======================= -->
+    <section id="gallery" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs uppercase tracking-widest text-terracotta font-semibold mb-2">Portfolio Showcase</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal">Selected Artwork Gallery</h2>
+          <p class="mt-3 text-charcoal-muted text-sm sm:text-base">
+            Explore my hand-drawn illustrations, playful character art, and vibrant bedroom wall murals. Click any piece to view it up close.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" role="tablist" aria-label="Filter artwork by category">
+          <button type="button" data-filter="All" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-terracotta text-parchment shadow-sm">
+            All
+          </button>
+          <button type="button" data-filter="Wall Art" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal-muted border border-charcoal/10 hover:border-terracotta hover:text-terracotta">
+            Wall Art
+          </button>
+          <button type="button" data-filter="Character Art" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal-muted border border-charcoal/10 hover:border-terracotta hover:text-terracotta">
+            Character Art
+          </button>
+          <button type="button" data-filter="Illustrations" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal-muted border border-charcoal/10 hover:border-terracotta hover:text-terracotta">
+            Illustrations
+          </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Cards are dynamically injected by JavaScript below -->
+        </div>
+
+        <!-- Subtle note for GitHub Pages hosting -->
+        <p class="mt-10 text-center text-xs text-charcoal-muted/80">
+          Tip for hosting: Place your artwork photos inside the <code class="px-1.5 py-0.5 rounded bg-parchment-deep text-charcoal font-mono">images/</code> folder in your GitHub repository matching each filename.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================= ART & CREATIVE SKILLS ======================= -->
+    <section id="skills" class="py-16 sm:py-24 bg-white/60 border-y border-charcoal/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-widest text-sage font-semibold mb-2">What I Bring</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal">Art &amp; Creative Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Skill 1 -->
+          <div class="p-6 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-charcoal">Freehand Drawing &amp; Sketching</h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed">Freehand drawing and basic sketching with clean lines and confident proportions.</p>
+          </div>
+
+          <!-- Skill 2 -->
+          <div class="p-6 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-sage/20 text-sage flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5A2.5 2.5 0 0 0 12 16a2.5 2.5 0 0 0 3.5-1.5M9 10h.01M15 10h.01"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-charcoal">Colouring &amp; Palette Harmony</h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed">Colouring and thoughtful use of colour in expressive character illustrations.</p>
+          </div>
+
+          <!-- Skill 3 -->
+          <div class="p-6 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-charcoal">Cartoon &amp; Character Art</h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed">Cartoon and familiar character drawing that kids instantly recognize and enjoy.</p>
+          </div>
+
+          <!-- Skill 4 -->
+          <div class="p-6 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-sage/20 text-sage flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 16l5-5 4 4 5-6 4 4"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-charcoal">Decorative &amp; Wall-Art Designs</h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed">Decorative illustrations and wall-art designs that brighten everyday spaces.</p>
+          </div>
+
+          <!-- Skill 5 -->
+          <div class="p-6 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9l2 2 4-4"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-charcoal">Step-by-Step Guidance</h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed">Explaining basic shapes, outlines, and colouring steps clearly to beginners.</p>
+          </div>
+
+          <!-- Skill 6 -->
+          <div class="p-6 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-sage/20 text-sage flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-charcoal">Patient Communication</h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed">Patient and encouraging communication tailored for children and beginner learners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ONLINE TUTORING ======================= -->
+    <section id="tutoring" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-charcoal via-[#3A322E] to-charcoal text-parchment p-8 sm:p-12 lg:p-14 shadow-paper relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-terracotta/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sage/25 blur-3xl"></div>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-parchment/15 text-parchment text-xs font-semibold tracking-wider uppercase mb-4">
+                Part-Time &bull; Online Only
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+                Beginner-Friendly Online Art Sessions for Kids &amp; Newcomers
+              </h2>
+              <p class="mt-4 text-parchment/80 text-base sm:text-lg leading-relaxed">
+                As a friendly, patient entry-level tutor, I love helping children and first-time learners enjoy art without pressure. Every online session breaks artwork down into easy, playful steps so students gain real confidence.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-3 text-sm">
+                <span class="px-3.5 py-2 rounded-full bg-parchment/10 border border-parchment/15">Basic Shapes &amp; Outlines</span>
+                <span class="px-3.5 py-2 rounded-full bg-parchment/10 border border-parchment/15">Colouring Techniques</span>
+                <span class="px-3.5 py-2 rounded-full bg-parchment/10 border border-parchment/15">Cartoon Drawing</span>
+                <span class="px-3.5 py-2 rounded-full bg-parchment/10 border border-parchment/15">Simple Painting Activities</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-parchment text-charcoal rounded-2xl p-6 sm:p-7 shadow-lg">
+                <h3 class="font-display font-semibold text-xl mb-4">Tutoring Snapshot</h3>
+                <ul class="space-y-3 text-sm text-charcoal-muted">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-sage font-bold mt-0.5">✓</span>
+                    <span><strong class="text-charcoal">Preferred Mode:</strong> Online only</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-sage font-bold mt-0.5">✓</span>
+                    <span><strong class="text-charcoal">Ideal For:</strong> Children &amp; absolute beginners</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-sage font-bold mt-0.5">✓</span>
+                    <span><strong class="text-charcoal">Languages:</strong> Telugu, Hindi, and English</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-sage font-bold mt-0.5">✓</span>
+                    <span><strong class="text-charcoal">Experience Level:</strong> Entry-level tutor with a warm, encouraging teaching style</span>
+                  </li>
+                </ul>
+                <a href="#contact" class="mt-6 block w-full text-center px-5 py-3 rounded-full bg-terracotta text-parchment font-semibold text-sm hover:bg-terracotta-dark transition-colors">
+                  Ask About Availability
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= EDUCATION ======================= -->
+    <section id="education" class="py-16 sm:py-24 bg-white/60 border-y border-charcoal/5">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-widest text-terracotta font-semibold mb-2">Academic Background</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal">Education</h2>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Education Item 1 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-7 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sage-soft text-sage text-xs font-semibold mb-2">Currently Pursuing</span>
+              <h3 class="font-display font-bold text-xl text-charcoal">Bachelor of Veterinary Science and Animal Husbandry (BVSc &amp; AH) — 2nd Year</h3>
+              <p class="text-sm sm:text-base text-charcoal-muted mt-1">P.V. Narasimha Rao Telangana Veterinary University, Korutla</p>
+            </div>
+          </div>
+
+          <!-- Education Item 2 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-7 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper">
+            <div>
+              <h3 class="font-display font-bold text-xl text-charcoal">Intermediate</h3>
+              <p class="text-sm sm:text-base text-charcoal-muted mt-1">Telangana State Residential Junior College, Medak</p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-4 py-2 rounded-full bg-terracotta/10 text-terracotta font-bold text-sm">
+                967 / 1000
+              </span>
+            </div>
+          </div>
+
+          <!-- Education Item 3 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-7 rounded-3xl bg-parchment border border-charcoal/5 shadow-paper">
+            <div>
+              <h3 class="font-display font-bold text-xl text-charcoal">SSC / Class 10</h3>
+              <p class="text-sm sm:text-base text-charcoal-muted mt-1">St. Don Bosco High School</p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-4 py-2 rounded-full bg-terracotta/10 text-terracotta font-bold text-sm">
+                10 / 10 GPA
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONTACT ======================= -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-widest text-terracotta font-semibold mb-2">Get in Touch</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal">Let’s Create Something Wonderful</h2>
+          <p class="mt-3 text-charcoal-muted text-sm sm:text-base">
+            Interested in online drawing &amp; painting sessions for your child or beginner learners? Reach out anytime!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Contact Details Card -->
+          <div class="lg:col-span-5 space-y-4">
+            <a href="mailto:nandaiahgaripooja@gmail.com" class="flex items-start gap-4 p-5 rounded-3xl bg-white border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-all group">
+              <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-parchment transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs uppercase tracking-wider text-charcoal-muted font-semibold">Email</p>
+                <p class="text-charcoal font-semibold text-sm sm:text-base break-all mt-0.5">nandaiahgaripooja@gmail.com</p>
+              </div>
+            </a>
+
+            <a href="tel:+918688710698" class="flex items-start gap-4 p-5 rounded-3xl bg-white border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-all group">
+              <div class="w-11 h-11 rounded-2xl bg-sage/20 text-sage flex items-center justify-center shrink-0 group-hover:bg-sage group-hover:text-parchment transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-charcoal-muted font-semibold">Phone / WhatsApp</p>
+                <p class="text-charcoal font-semibold text-sm sm:text-base mt-0.5">+91 8688710698</p>
+              </div>
+            </a>
+
+            <div class="flex items-start gap-4 p-5 rounded-3xl bg-white border border-charcoal/5 shadow-paper">
+              <div class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-charcoal-muted font-semibold">Location</p>
+                <p class="text-charcoal font-semibold text-sm sm:text-base mt-0.5">Korutla, Karimnagar, Telangana</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mailto Inquiry Form (No Backend Required) -->
+          <div class="lg:col-span-7">
+            <form id="inquiry-form" class="p-6 sm:p-8 rounded-3xl bg-white border border-charcoal/5 shadow-paper space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">Your Name</label>
+                  <input id="sender-name" type="text" required placeholder="e.g., Anita Sharma" class="w-full px-4 py-3 rounded-xl bg-parchment border border-charcoal/15 text-charcoal placeholder:text-charcoal-muted/50 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 text-sm" />
+                </div>
+                <div>
+                  <label for="sender-topic" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">Inquiry Type</label>
+                  <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-parchment border border-charcoal/15 text-charcoal focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 text-sm">
+                    <option value="Online Drawing & Painting Classes">Online Drawing &amp; Painting Classes</option>
+                    <option value="Cartoon Drawing for Kids">Cartoon Drawing for Kids</option>
+                    <option value="Custom Illustration / Art Inquiry">Custom Illustration / Art Inquiry</option>
+                    <option value="General Question">General Question</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">Message</label>
+                <textarea id="sender-message" rows="4" required placeholder="Tell me about the learner's age, experience level, or preferred days..." class="w-full px-4 py-3 rounded-xl bg-parchment border border-charcoal/15 text-charcoal placeholder:text-charcoal-muted/50 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-terracotta text-parchment font-semibold text-sm hover:bg-terracotta-dark transition-all shadow-sm hover:shadow">
+                Open Pre-filled Email
+              </button>
+
+              <p id="form-feedback" class="hidden text-xs text-sage font-medium pt-1">
+                Opening your email app with your message ready to send to nandaiahgaripooja@gmail.com.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="py-8 border-t border-charcoal/10 bg-parchment-deep/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-charcoal-muted">
+      <p>&copy; <span id="current-year"></span> <strong class="text-charcoal font-semibold">Pooja Nandaiahgari</strong>. All rights reserved.</p>
+      <p>Online Drawing &amp; Painting Tutor &bull; Korutla, Telangana</p>
+    </div>
+  </footer>
+
+  <!-- ======================= LIGHTBOX MODAL ======================= -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-charcoal/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative bg-parchment rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-parchment/20 animate-fade-up">
+      <!-- Close Button -->
+      <button id="lightbox-close" type="button" aria-label="Close artwork preview" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal/80 text-parchment hover:bg-terracotta flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Image Display -->
+      <div class="bg-parchment-deep max-h-[65vh] overflow-hidden flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[65vh] object-contain" />
+      </div>
+
+      <!-- Caption -->
+      <div class="p-5 sm:p-7">
+        <span id="lightbox-category" class="inline-block px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold mb-2"></span>
+        <h3 id="lightbox-title" class="font-display font-bold text-2xl text-charcoal"></h3>
+        <p id="lightbox-desc" class="mt-2 text-sm sm:text-base text-charcoal-muted leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= JAVASCRIPT ======================= -->
+  <script>
+    // Artwork Data Array
+    const artworks = [
+      {
+        title: 'Cartoon World Wall Art',
+        category: 'Wall Art',
+        image: 'images/doraemon-tom-jerry-nobita.jpg',
+        description: 'Doraemon, Tom, Jerry, and Nobita painted on a bedroom wall with decorative tree and panda accents.'
+      },
+      {
+        title: 'Cute Chibi Girl Mural',
+        category: 'Wall Art',
+        image: 'images/chibi-girl.jpg',
+        description: 'Expressive cartoon girl sitting cross-legged in a red top, featuring clean outlines and soft blush tones.'
+      },
+      {
+        title: 'Bal Krishna & Cow Wall Art',
+        category: 'Wall Art',
+        image: 'images/krishna-cow.jpg',
+        description: 'Devotional wall painting of Bal Krishna and a gentle calf surrounded by floral vines and a hanging bell.'
+      },
+      {
+        title: 'Romantic Couple Illustration',
+        category: 'Illustrations',
+        image: 'images/couple-illustration.jpg',
+        description: 'Hand-drawn sketchbook artwork featuring a heartfelt quote: "The way my eyes see you haven\'t seen anyone else...!"'
+      },
+      {
+        title: 'Dora & Boots Adventure',
+        category: 'Character Art',
+        image: 'images/dora-boots.jpg',
+        description: 'Vibrant cartoon wall illustration of Dora the Explorer hugging Boots with bold colours and cheerful energy.'
+      }
+    ];
+
+    /**
+     * Generates a graceful artistic SVG placeholder if a local image
+     * has not been added to the GitHub repository's images/ folder yet.
+     */
+    function createArtPlaceholderSvg(title, category) {
+      const safeTitle = String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeCat = String(category).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F6EDE4"/>
+              <stop offset="100%" stop-color="#E8EFEA"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#bg)"/>
+          <circle cx="110" cy="95" r="75" fill="#C86D51" opacity="0.12"/>
+          <circle cx="500" cy="360" r="95" fill="#6B8E78" opacity="0.16"/>
+          <g transform="translate(300, 175)" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+            <rect x="-42" y="-32" width="84" height="64" rx="10"/>
+            <path d="M-28 16 L-8 -4 L8 10 L20 -2 L30 16"/>
+            <circle cx="-16" cy="-12" r="5" fill="#C86D51"/>
+          </g>
+          <text x="300" y="258" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#2C2623">${safeTitle}</text>
+          <text x="300" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.5" fill="#6B8E78">${safeCat.toUpperCase()}</text>
+          <text x="300" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5C524C" opacity="0.8">Add photo in images/ folder</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function applyArtFallback(imgEl) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const title = imgEl.dataset.title || imgEl.alt || 'Artwork';
+      const subtitle = imgEl.dataset.subtitle || 'Portfolio Piece';
+      imgEl.src = createArtPlaceholderSvg(title, subtitle);
+    }
+
+    // Render Gallery Cards
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    function renderGallery(filter = 'All') {
+      galleryGrid.innerHTML = '';
+      const filtered = filter === 'All'
+        ? artworks
+        : artworks.filter(item => item.category === filter);
+
+      filtered.forEach((art, idx) => {
+        const card = document.createElement('article');
+        card.className = 'group bg-white rounded-3xl overflow-hidden border border-charcoal/5 shadow-paper hover:shadow-paper-hover transition-all cursor-pointer animate-fade-up flex flex-col';
+        card.style.animationDelay = `${idx * 60}ms`;
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `View ${art.title}`);
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] bg-parchment-deep overflow-hidden">
+            <img
+              src="${art.image}"
+              alt="${art.title}"
+              data-title="${art.title}"
+              data-subtitle="${art.category}"
+              loading="lazy"
+              onerror="applyArtFallback(this)"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-parchment/95 backdrop-blur-sm text-charcoal text-xs font-semibold shadow-sm">
+              ${art.category}
+            </span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg sm:text-xl text-charcoal group-hover:text-terracotta transition-colors">
+              ${art.title}
+            </h3>
+            <p class="mt-2 text-sm text-charcoal-muted leading-relaxed flex-1">
+              ${art.description}
+            </p>
+            <div class="mt-4 pt-3 border-t border-charcoal/5 flex items-center text-xs font-semibold text-terracotta">
+              <span>View artwork</span>
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openLightbox(art));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(art);
+          }
+        });
+
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    // Category Filter Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-terracotta', 'text-parchment', 'shadow-sm');
+          b.classList.add('bg-white', 'text-charcoal-muted', 'border', 'border-charcoal/10');
+        });
+        btn.classList.add('active', 'bg-terracotta', 'text-parchment', 'shadow-sm');
+        btn.classList.remove('bg-white', 'text-charcoal-muted', 'border', 'border-charcoal/10');
+        renderGallery(selected);
+      });
+    });
+
+    // Lightbox Modal Logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCategory = document.getElementById('lightbox-category');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(art) {
+      lightboxImg.dataset.fallbackApplied = '';
+      lightboxImg.dataset.title = art.title;
+      lightboxImg.dataset.subtitle = art.category;
+      lightboxImg.src = art.image;
+      lightboxImg.alt = art.title;
+      lightboxImg.onerror = function () { applyArtFallback(this); };
+
+      lightboxCategory.textContent = art.category;
+      lightboxTitle.textContent = art.title;
+      lightboxDesc.textContent = art.description;
+
+      lightbox.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Mailto Inquiry Form (Native for GitHub Pages)
+    const inquiryForm = document.getElementById('inquiry-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const topic = document.getElementById('sender-topic').value;
+      const message = document.getElementById('sender-message').value.trim();
+
+      const subject = encodeURIComponent(`${topic} — Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Pooja,\n\n${message}\n\nBest regards,\n${name}`);
+      window.location.href = `mailto:nandaiahgaripooja@gmail.com?subject=${subject}&body=${body}`;
+
+      formFeedback.classList.remove('hidden');
+    });
+
+    // Initialize Gallery & Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    renderGallery('All');
+  </script>
+</body>
+</html>
